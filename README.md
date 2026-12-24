@@ -75,3 +75,27 @@ Frontend runs at **http://localhost:5173**.
 ```bash
 docker compose down
 ```
+
+## Video & audio classification experiment (`vid-classification`)
+
+An independent exploration of automatic classification for YouTube-hosted
+audiobooks, developed by **Soaring-Bird** on the `vid-classification` branch
+(commit `f69e1de`). It is a standalone FastAPI + Elasticsearch prototype and is
+not wired into the main EchoLearn app.
+
+**Pipeline:** YouTube search → parallel 20-second preview download (`yt-dlp`) →
+audio analysis (`librosa` / `scipy`) → Elasticsearch index → FastAPI search API.
+
+| Capability | File | Details |
+|---|---|---|
+| YouTube search & preview download | `youtube.py` | Searches YouTube with `yt-dlp` and downloads the first ~20 s of each result in parallel, cached under `.cache/mp3/` |
+| Audio quality | `classifier.py` | SNR + spectral flatness → `clarity_score`, `snr_db`, `clear` / `noisy` |
+| Speaker voice | `classifier.py` | Pitch tracking (`librosa.yin`) → `male`, `female`, `child`, or `unknown` |
+| Speech rate | `classifier.py` | Syllable-nuclei rate → `slow`, `medium`, or `fast` |
+| Genre | `classifier.py` | Keyword and title-pattern matching → e.g. `mystery_thriller`, `science_fiction`, `horror` |
+| Index & filters | `indexer.py` | Elasticsearch mapping, upsert/bulk helpers, filtered search, and facet counts |
+| REST API | `api.py` | FastAPI on port `8000`: `/health`, `/search`, `/books/{id}`, `/facets`, `/ingest`, `/ingest/status`; Swagger docs at `/docs` |
+| CLI & tests | `ingest.py`, `search_cli.py`, `test_classifiers.py` | Batch ingestion, terminal search, and unit tests for the classifiers |
+
+See the `vid-classification` branch's `README.md` for Elasticsearch setup
+(Docker Compose), API parameters, and example queries.
