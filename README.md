@@ -83,8 +83,10 @@ audiobooks, developed by **Soaring-Bird** on the `vid-classification` branch
 (commit `f69e1de`). It is a standalone FastAPI + Elasticsearch prototype and is
 not wired into the main EchoLearn app.
 
-**Pipeline:** YouTube search → parallel 20-second preview download (`yt-dlp`) →
-audio analysis (`librosa` / `scipy`) → Elasticsearch index → FastAPI search API.
+We did not have enough time to integrate this to main.
+
+**Pipeline:** YouTube search -> parallel 20-second preview download (`yt-dlp`) ->
+audio analysis (`librosa` / `scipy`) -> Elasticsearch index -> FastAPI search API.
 
 | Capability | File | Details |
 |---|---|---|
